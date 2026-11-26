@@ -128,8 +128,10 @@
     Further each test-suite contains multiple tests, but most of them are for the os, for example booting the system.
     Though in 'kdelinux/app/' there are some scripts, which could be useful for this work. As the scripts are based on another logic combined with openQA, there are some further steps to be done to be able to run the scripts:
     \begin{itemize}
-     \item the repository contains a python library called 'lib' which has to be inside of the working project
-     \item setup a venv and install 'unittest-xml-reporting' via pip
+     \item create a new folder as the project-folder
+     \item the repository contains a python library called 'lib' which has to be inside of the project
+     \item setup a venv and pass --system-site-package, so that pyatspi will also work
+     \item install 'unittest-xml-reporting' via pip
     \end{itemize}
 
     For the tests output create a folder and give it all rights:
@@ -142,12 +144,68 @@
         selenium-webdriver-at-spi-run python3 /<path>/<test-name>.py
     \end{lstlisting}
 
+
     \subsection{Running the tests}
     Now a few examples will be worked through, to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
-    \begin{lstlisting}[language=bash, gobble=8]
+    \begin{lstlisting}[language=bash]
      selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
     \end{lstlisting}
 
-    Next dolphin
+    After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
 
+     'discover\_upgrade.py' is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
+
+    \begin{lstlisting}[language=bash]
+     ==========================================================
+     ERROR [61.793s]: test_upgrade (__main__.DiscoverTests.test_upgrade)
+     Run a full system upgrade.
+     ----------------------------------------------------------
+     Traceback (most recent call last):
+     File "/home/daniel/Desktop/git/selenium/discover_upgrade.py", line 46, in test_upgrade
+         update_button = wait.until(
+             ec.element_to_be_clickable((AppiumBy.NAME, "Update All"))
+         )
+     File "/usr/local/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 146, in until
+         raise TimeoutException(message, screen, stacktrace)
+     selenium.common.exceptions.TimeoutException: Message:
+
+
+     ----------------------------------------------------------
+     Ran 1 test in 63.908s
+
+     FAILED (errors=1)
+    \end{lstlisting}
+
+
+    (Evaluate with KDE)
+    \\
+    \\
+    For discover, there is also another script 'discover-install.py', which installs an application, launches it and uninstalls it again.
+    Exectuing this script runs into the same issue, so the timeout will trigger as an element cannot be found.
+    \begin{lstlisting}[language=python]
+     # Wait for install button to appear
+     install_button = wait.until(
+     ec.element_to_be_clickable((AppiumBy.NAME, "Install from Flathub"))
+     )
+     install_button.click()
+    \end{lstlisting}
+
+    Taking a closer look to the test while it runs shows, that the button id 'Install from Flathub' has changed to 'Install from Fedora Flatpaks', most likely due to an update. After this change, the tests run with success.
+\\
+\\
+    '...' did not appear on the AT-SPI bus:
+    \begin{itemize}
+     \item package\_compatibility\_helper.py - 'package-compatibility-helper'
+     \item firefox.py -  'firefox.py'
+     \item drkonqi.py, 'panel.py' - 'plasmashell'
+     \item plasma\_setup - 'plasma-setup'
+    \end{itemize}
+,
+
+    \begin{itemize}
+     \item a11y.py - tests screen reader, text-to-speech
+     \item clipboard.py - test of the clipboard (ctrl+c, ctrl+v)
+     \item create file - at the desktop
+     \item krunner - ctr+l application quickstart bar
+    \end{itemize}
 

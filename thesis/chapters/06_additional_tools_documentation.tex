@@ -58,7 +58,7 @@ due to missconfigured ssh config and using the wrong password due to miscommunic
 After setting the correct ssh config and using the correct password, 
 the connection was created flawlessly.
 
-
+\newpage
 \section{Accerciser}
 Accerciser is a tool that allows us to parse through different (actively running) 
 applications to see the name, id, or description of different UI elements, passed to 
@@ -67,4 +67,34 @@ Accerciser, by AT-SPI. \\
 https://github.com/GNOME/accerciser/blob/master/README.md
 
 \subsection{Requirements}
-% TODO: Add requirements and setting!
+These are the general dependencies for Accerciser:
+\begin{lstlisting}[language=bash]
+    gobject-introspection
+    python-gobject >= 2.90.3
+    gtk+3 >= 3.24.0
+\end{lstlisting}
+There are a few dependencies for Accerciser on Fedora KDE Plasma:
+\begin{lstlisting}[language=bash]
+    python >= 3.2
+    pyatspi >= 1.9.0
+    at-spi2-core >= 2.5.2
+    glib2 >= 2.10
+    pygobject
+    python3-dbus
+    python3-pyxdg
+    appstream-glib-devel
+    yelp-tools
+\end{lstlisting}
+Some or most of the mentioned packages have already been installed in the 
+\ref{selenium_dependencies} section. Than in order to the applications to 
+properly show up and be accessible for Accerciser the following has to be set:
+\begin{lstlisting}[language=bash]
+    # This will display if toolkit-accessibility is turned on or not
+    gsettings get org.gnome.desktop.interface toolkit-accessibility
+
+    # If it is turned off (false) use the set-command below
+    gsettings set org.gnome.desktop.interface toolkit-accessibility true
+\end{lstlisting}
+
+\newpage
+\section{}

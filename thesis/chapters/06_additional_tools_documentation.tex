@@ -1,0 +1,70 @@
+\chapter{Additional Tools Documentation}
+\section{KRDC connection}
+KRDC is the softwer that allows us to connect to the KEcoLab lab-PC and 
+be able to watch what is actually happening during a test run.
+
+\subsection{Creating Connection}
+In order to connect to the Lab-PC through KRDC, a connection to the 
+\textbf{"jump-host"} (raspberry pi) has to be initiated from our computer.
+\\\\
+For the connection the following ssh config needs to be created:
+\begin{lstlisting}[language=bash]
+    Host jump-host
+        ForwardAgent yes
+        IdentityFile .ssh/viktor_fedora_ed25519
+        HostName 212.121.157.20
+        User bulme
+
+    Host kecolab-jump
+        ForwardAgent yes
+        IdentityFile .ssh/viktor_fedora_ed25519
+        ProxyJump jump-host
+        HostName 192.168.170.23
+        User kecolab
+\end{lstlisting}
+Where the "jump-host" is the Raspberry-PI that has direct connection to the 
+internet and the "kecolab-jump" is the actual Lab-PC (no direct internet access).
+\\\\
+Initializing a connection to the "jump-host" through our teminal:
+\begin{lstlisting}[language=bash]
+    ssh -L13389:192.168.170.23:3389 jump-node
+\end{lstlisting}
+Now that we are connected to the Raspberry-Pi (jump-host), we can initiate the 
+connection through KRDC.\\
+
+Open KRDC and select "New Connection". In the middle of the UI where it says: 
+\textbf{"Connect to:"} from the drop down menu, select \textbf{"rdp"}, 
+than type in the following:
+\begin{lstlisting}
+    test@127.0.0.1:13389
+\end{lstlisting}
+Than hit enter (or click the little arrow to the right of the text field).
+This will bring up a menu with options. Tick the box where it says: 
+"Scale window contents to match resolution". Than click "OK".
+\\\\
+Now we see a login window. Here we simply type our username and password.
+Which are: "test" for both fields. 
+After clicking "OK" (and everything is setup as it should be), the connection 
+is created and now we are seeing the actual Lab-PC.
+
+It is possbile to interact with the computer through KRDC, but the 
+main purpos is to be able to observ the test being run.
+
+\subsection{Errors Encountered}
+Intitially we had problems with setting up the connection through KRDC 
+due to missconfigured ssh config and using the wrong password due to miscommunication.
+
+\subsection{Solutions}
+After setting the correct ssh config and using the correct password, 
+the connection was created flawlessly.
+
+
+\section{Accerciser}
+Accerciser is a tool that allows us to parse through different (actively running) 
+applications to see the name, id, or description of different UI elements, passed to 
+Accerciser, by AT-SPI. \\
+\textbf{Accerciser repository:} \\
+https://github.com/GNOME/accerciser/blob/master/README.md
+
+\subsection{Requirements}
+% TODO: Add requirements and setting!

@@ -1,211 +1,221 @@
 \chapter{Selenium}
 \section{Why Selenium?}
-    \textbf{What are the benefits compared to the actual scripts?
-    Would there be other solutions/frameworks? Etc...}
+\textbf{What are the benefits compared to the actual scripts?
+Would there be other solutions/frameworks? Etc...}
 
 \section{Setting up Selenium}
-    As Selenium is designed to work and test within web browsers, our setup
-    needs some extra components.\\
-    Thankfully we already have a solution in the form of KDE's "at-spi"
-    accessability api.
+As Selenium is designed to work and test within web browsers, our setup
+needs some extra components.\\
+Thankfully we already have a solution in the form of KDE's "at-spi"
+accessability api.
 
 \subsection{Overwiew}
-    \textbf{Selenium} A Browser automation framework.\\
-    \textbf{Driver} The server component of Selenium.\\
-    \textbf{Appium} An extension to Selenium making it more useful for app
-    testing.\\
-    \textbf{AT-SPI2} A protocol over DBus, which GUI toolkit widgets use to
-    provide their content to screen readers.\\
+\textbf{Selenium} A Browser automation framework.\\
+\textbf{Driver} The server component of Selenium.\\
+\textbf{Appium} A framework based on the Webrdiver protocol that allows us to 
+control desktop aplications through selenium.\\
+\textbf{AT-SPI2} An accessibility tool that exposes application UI elements over DBus,
+(originally for screen readers and other accessability features).
+We use it to get the name, id, or description of UI elements to be able to 
+click, select control apps, like a user would.\\
 
 \subsection{Installing Dependencies}
-    Some or most of the following packages might already been installed on
-    the fedora distro, but to make sure, we will run the install commands
-    through our package manger.
-    \begin{itemize}
-        \item a supported Python3 version
-        \item at-spi2
-        \item pyatspi2
-        \item accerciser
-        \item gobject-introspection
-    \end{itemize}
-    We are gonna install these and other dependencies through our package
-    manager ("DNF" on fedora):
-    \begin{lstlisting}[language=bash, gobble=8]
-        sudo dnf install \
-        at-spi2-core \
-        accerciser \
-        gobject-introspection \
-        python3 \
-        python3-pip \
-        python3-pyatspi \
-        python3-gobject \
-        at-spi2-core \
-        accerciser \
-        cairo-devel
-    \end{lstlisting}
-    Additionally we ar going to need to install the following packages:
-    \begin{lstlisting}[language=bash, gobble=8]
-        sudo dnf install gcc \
-        gobject-introspection-devel \
-        cairo-gobject-devel \
-        pkg-config python3-devel \
-        gtk4
-    \end{lstlisting}
-    Including the following in order to be able to build
-    "selenium-webdriver-at-spi" in the following steps.
-    \begin{lstlisting}[language=bash, gobble=8]
-        sudo dnf install \
-        extra-cmake-modules \
-        qt6-qtbase-devel \
-        qt6-qtbase-private-devel \
-        qt6-qtdeclarative-devel \
-        kf6-kwindowsystem-devel \
-        plasma-wayland-protocols-devel \
-        kwayland-devel \
-        kpipewire-devel \
-        kwin-devel \
-        wayland-devel \
-        ruby
-    \end{lstlisting}
-    Once we have these packages installed we are now ready to clone and
-    install selenium.
+Some, or most of the following packages might already been installed on
+the fedora distro, but to make sure, we will run the install commands
+through our package manger.
+\begin{itemize}
+    \item a supported Python3 version
+    \item at-spi2
+    \item pyatspi2
+    \item accerciser
+    \item gobject-introspection
+\end{itemize}
+We are gonna install these and other dependencies through our package
+manager ("DNF" on fedora):
+\begin{lstlisting}[language=bash]
+    sudo dnf install \
+    at-spi2-core \
+    accerciser \
+    gobject-introspection \
+    python3 \
+    python3-pip \
+    python3-pyatspi \
+    python3-gobject \
+    at-spi2-core \
+    cairo-devel
+\end{lstlisting}
+Additionally we ar going to need to install the following packages:
+\begin{lstlisting}[language=bash]
+    sudo dnf install \
+    gcc \
+    gobject-introspection-devel \
+    cairo-gobject-devel \
+    pkg-config python3-devel \
+    gtk4
+\end{lstlisting}
+Including the following in order to be able to build
+"selenium-webdriver-at-spi" in the following steps.
+\begin{lstlisting}[language=bash]
+    sudo dnf install \
+    extra-cmake-modules \
+    qt6-qtbase-devel \
+    qt6-qtbase-private-devel \
+    qt6-qtdeclarative-devel \
+    kf6-kwindowsystem-devel \
+    plasma-wayland-protocols-devel \
+    kwayland-devel \
+    kpipewire-devel \
+    kwin-devel \
+    wayland-devel \
+    ruby
+\end{lstlisting}
+Once we have these packages installed we are now ready to clone and
+install selenium.
 
 \subsection{Installing Selenium-webdriver-AT-SPI}
-    \begin{lstlisting}[language=bash, gobble=8]
-        git clone https://invent.kde.org/sdk/selenium-webdriver-at-spi.git
-        cd selenium-webdriver-at-spi
-        # For virtual environment
-        python3 -m venv --system-site-packages venv
-        source venv/bin/activate
-        pip3 install -r requirements.txt
-        echo export PATH="~/.local/bin:$PATH" >> ${HOME}/.bashrc
-        mkdir build
-        cd build
-        cmake ..
-        make
-        sudo make install
-        cd ..
-    \end{lstlisting}
-    Now that Selenium is built, it can be used to run the Selenium-specific test.
+\begin{lstlisting}[language=bash]
+    git clone https://invent.kde.org/sdk/selenium-webdriver-at-spi.git
+    cd selenium-webdriver-at-spi
+    # For virtual environment
+    python3 -m venv --system-site-packages venv
+    source venv/bin/activate
+    pip3 install -r requirements.txt
+    echo export PATH="~/.local/bin:$PATH" >> ${HOME}/.bashrc
+    mkdir build
+    cd build
+    cmake ..
+    make
+    sudo make install
+    cd ..
+\end{lstlisting}
+Now that Selenium is built, it can be used to run the Selenium-specific test.
 
 \subsection{Running the repository's example testing-script}\label{test script}
-    If we are running our tests inside a VM -- which we do when working
-    with the scripts locally --, we make sure to set it up properly.\\
-    In this case we are using QEMU/KVM Virtual Machine Manager.\\
+If we are running our tests inside a VM -- which we do when working
+with the scripts locally --, we make sure to set it up properly.\\
+In this case we are using QEMU/KVM Virtual Machine Manager.\\
 
-    In the VM's settings, we go to the video tab and make sure
-    the Mode is set to Virtio and that 3D acceleration is checked.\\
-    Then under Display Spice we need to make sure OpenGL is checked and
-    listen type is set to None.\\
+In the VM's settings, we go to the video tab and make sure
+the Mode is set to Virtio and that 3D acceleration is checked.\\
+Then under Display Spice we need to make sure OpenGL is checked and
+listen type is set to None.\\
 
-    Now that the VM is set up and after rebooting the guest machine, we
-    will be able to run the Selenium tests.
-    In order to test if it works we can run the example test by using the
-    following command from the selenium folder.
+Now that the VM is set up and after rebooting the guest machine, we
+will be able to run the Selenium tests.
+In order to test if it works we can run the example test by using the
+following command from the selenium folder.
 
-    \begin{lstlisting}[language=bash, gobble=8]
-        selenium-webdriver-at-spi-run ./examples/calculatortest.py
-    \end{lstlisting}
-    If everything is working correctly, a window will open in which the
-    KCalc app will open and the test will run. The output in the console will show if the test ran successfully, if there have been any issues with the tests or if there is any error.
-
-
-\section{Evaluation of existing ressources from KDE}
-    Given a KDE-repository containing Selenium tests scripts for KDE Linux, it will be checked, if these scripts are of any further use for the current project. Also this is a good option to learn how to write new scripts. (TODO: openQA)
-    The repository https://invent.kde.org/kde-linux/os-autoinst-distri-kdelinux/-/tree/master/tests has the following structure:
-    \begin{lstlisting}[language=bash, gobble=8]
-        tests/
-        common/
-        kdelinux/
-        kdelinux-live/
-    \end{lstlisting}
-    Each folder contains tests for different cases. The repository defines three test suites:
-    \begin{itemize}
-        \item install-system
-        \item upgrade-system
-        \item sanity-test
-    \end{itemize}
-    Further each test-suite contains multiple tests, but most of them are for the os, for example booting the system.
-    Though in 'kdelinux/app/' there are some scripts, which could be useful for this work. As the scripts are based on another logic combined with openQA, there are some further steps to be done to be able to run the scripts:
-    \begin{itemize}
-     \item create a new folder as the project-folder
-     \item the repository contains a python library called 'lib' which has to be inside of the project
-     \item setup a venv and pass --system-site-package, so that pyatspi will also work
-     \item install 'unittest-xml-reporting' via pip
-    \end{itemize}
-
-    For the tests output create a folder and give it all rights:
-    \begin{lstlisting}[language=bash, gobble=8]
-        mkdir -p /var/log/kde-linux-openqa
-        chmod 777 /var/log/kde-linux-openqa
-    \end{lstlisting}
-    After doing that, the test script can be run (almost the same as in \ref{test script}) with the following command:
-    \begin{lstlisting}[language=bash, gobble=8]
-        selenium-webdriver-at-spi-run python3 /<path>/<test-name>.py
-    \end{lstlisting}
+\begin{lstlisting}[language=bash]
+    selenium-webdriver-at-spi-run ./examples/calculatortest.py
+\end{lstlisting}
+If everything is working correctly, a window will open in which the
+KCalc app will open and the test will run. The output in the console will show 
+if the test ran successfully, if there have been any issues with the tests or if 
+there is any error.
 
 
-    \subsection{Running the tests}
-    Now a few examples will be worked through, to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
-    \begin{lstlisting}[language=bash]
-     selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
-    \end{lstlisting}
+\section{Evaluation of existing KDE ressources}
+Given a KDE-repository containing Selenium tests scripts for KDE Linux, 
+it will be checked, if these scripts are of any further use for the current project. 
+Also this is a good possibility to learn how to write new scripts. 
+(TODO: openQA)
+The repository https://invent.kde.org/kde-linux/os-autoinst-distri-kdelinux/-/tree/master/tests 
+has the following structure:
+\begin{lstlisting}[language=bash]
+    tests/
+    common/
+    kdelinux/
+    kdelinux-live/
+\end{lstlisting}
+Each folder contains tests for different cases. The repository defines three test suites:
+\begin{itemize}
+    \item install-system
+    \item upgrade-system
+    \item sanity-test
+\end{itemize}
+Each test-suite contains multiple tests, but most of them are for the os, 
+for example booting the system. Though in 'kdelinux/app/' there are some scripts, 
+which could be useful for us to work with. As the scripts are based on another logic 
+combined with openQA, there are some further steps to be done in order to run the scripts:
+\begin{itemize}
+    \item create a new folder as the project-folder
+    \item the repository contains a python library called 'lib' which has to be inside of the project
+    \item setup a venv and pass --system-site-package, so that pyatspi will also work
+    \item install 'unittest-xml-reporting' via pip
+\end{itemize}
 
-    After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
-
-     'discover\_upgrade.py' is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
-
-    \begin{lstlisting}[language=bash]
-     ==========================================================
-     ERROR [61.793s]: test_upgrade (__main__.DiscoverTests.test_upgrade)
-     Run a full system upgrade.
-     ----------------------------------------------------------
-     Traceback (most recent call last):
-     File "/home/daniel/Desktop/git/selenium/discover_upgrade.py", line 46, in test_upgrade
-         update_button = wait.until(
-             ec.element_to_be_clickable((AppiumBy.NAME, "Update All"))
-         )
-     File "/usr/local/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 146, in until
-         raise TimeoutException(message, screen, stacktrace)
-     selenium.common.exceptions.TimeoutException: Message:
+For the tests output create a folder and give it all rights:
+\begin{lstlisting}[language=bash]
+    mkdir -p /var/log/kde-linux-openqa
+    chmod 777 /var/log/kde-linux-openqa
+\end{lstlisting}
+After doing that, the test script can be run (almost the same as in \ref{test script}) with the following command:
+\begin{lstlisting}[language=bash]
+    selenium-webdriver-at-spi-run python3 /<path>/<test-name>.py
+\end{lstlisting}
 
 
-     ----------------------------------------------------------
-     Ran 1 test in 63.908s
+\subsection{Running the tests}
+Now a few examples will be worked through, to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
+\begin{lstlisting}[language=bash]
+    selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
+\end{lstlisting}
 
-     FAILED (errors=1)
-    \end{lstlisting}
+After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
+
+    'discover\_upgrade.py' is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
+
+\begin{lstlisting}[language=bash]
+    ==========================================================
+    ERROR [61.793s]: test_upgrade (__main__.DiscoverTests.test_upgrade)
+    Run a full system upgrade.
+    ----------------------------------------------------------
+    Traceback (most recent call last):
+    File "/home/daniel/Desktop/git/selenium/discover_upgrade.py", line 46, in test_upgrade
+        update_button = wait.until(
+            ec.element_to_be_clickable((AppiumBy.NAME, "Update All"))
+        )
+    File "/usr/local/lib/python3.14/site-packages/selenium/webdriver/support/wait.py", line 146, in until
+        raise TimeoutException(message, screen, stacktrace)
+    selenium.common.exceptions.TimeoutException: Message:
 
 
-    (Evaluate with KDE)
-    \\
-    \\
-    For discover, there is also another script 'discover-install.py', which installs an application, launches it and uninstalls it again.
-    Exectuing this script runs into the same issue, so the timeout will trigger as an element cannot be found.
-    \begin{lstlisting}[language=python]
-     # Wait for install button to appear
-     install_button = wait.until(
-     ec.element_to_be_clickable((AppiumBy.NAME, "Install from Flathub"))
-     )
-     install_button.click()
-    \end{lstlisting}
+    ----------------------------------------------------------
+    Ran 1 test in 63.908s
 
-    Taking a closer look to the test while it runs shows, that the button id 'Install from Flathub' has changed to 'Install from Fedora Flatpaks', most likely due to an update. After this change, the tests run with success.
+    FAILED (errors=1)
+\end{lstlisting}
+
+
+(Evaluate with KDE)
 \\
 \\
-    '...' did not appear on the AT-SPI bus:
-    \begin{itemize}
-     \item package\_compatibility\_helper.py - 'package-compatibility-helper'
-     \item firefox.py -  'firefox.py'
-     \item drkonqi.py, 'panel.py' - 'plasmashell'
-     \item plasma\_setup - 'plasma-setup'
-    \end{itemize}
+For discover, there is also another script 'discover-install.py', which installs an application, launches it and uninstalls it again.
+Exectuing this script runs into the same issue, so the timeout will trigger as an element cannot be found.
+\begin{lstlisting}[language=python]
+    # Wait for install button to appear
+    install_button = wait.until(
+    ec.element_to_be_clickable((AppiumBy.NAME, "Install from Flathub"))
+    )
+    install_button.click()
+\end{lstlisting}
+
+Taking a closer look to the test while it runs shows, that the button id 'Install from Flathub' has changed to 'Install from Fedora Flatpaks', most likely due to an update. After this change, the tests run with success.
+\\
+\\
+'...' did not appear on the AT-SPI bus:
+\begin{itemize}
+    \item package\_compatibility\_helper.py - 'package-compatibility-helper'
+    \item firefox.py -  'firefox.py'
+    \item drkonqi.py, 'panel.py' - 'plasmashell'
+    \item plasma\_setup - 'plasma-setup'
+\end{itemize}
 ,
 
-    \begin{itemize}
-     \item a11y.py - tests screen reader, text-to-speech
-     \item clipboard.py - test of the clipboard (ctrl+c, ctrl+v)
-     \item create file - at the desktop
-     \item krunner - ctr+l application quickstart bar
-    \end{itemize}
+\begin{itemize}
+    \item a11y.py - tests screen reader, text-to-speech
+    \item clipboard.py - test of the clipboard (ctrl+c, ctrl+v)
+    \item create file - at the desktop
+    \item krunner - ctr+l application quickstart bar
+\end{itemize}
 

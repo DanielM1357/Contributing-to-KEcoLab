@@ -146,12 +146,12 @@
 
 
     \subsection{Running the tests}
-    Now a few examples will be worked through, to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
+    Now a few examples will be worked through to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
     \begin{lstlisting}[language=bash]
      selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
     \end{lstlisting}
 
-    After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
+    After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash. Trying to run the script, it will work with the current setup having no issues.
 
      'discover\_upgrade.py' is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
 

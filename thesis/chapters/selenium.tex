@@ -156,14 +156,14 @@ After doing that, the test script can be run (almost the same as in \ref{test sc
 
 
 \subsection{Running the tests}
-Now a few examples will be worked through, to test, which scripts are working. First the script 'dolphin.py' will be tested, which is run from the project's root by:
+Now a few examples will be worked through, to test, which scripts are working. First the script \textbf{dolphin.py} will be tested, which is run from the project's root by:
 \begin{lstlisting}[language=bash]
     selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
 \end{lstlisting}
 
 After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
 
-    'discover\_upgrade.py' is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
+\noindent\textbf{discover\_upgrade.py} is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
 
 \begin{lstlisting}[language=bash]
     ==========================================================
@@ -190,7 +190,7 @@ After doing the previous steps the dolphin script should run without having any 
 (Evaluate with KDE)
 \\
 \\
-For discover, there is also another script 'discover-install.py', which installs an application, launches it and uninstalls it again.
+For discover, there is also another script \textbf{discover\_install.py}, which installs an application, launches it and uninstalls it again.
 Exectuing this script runs into the same issue, so the timeout will trigger as an element cannot be found.
 \begin{lstlisting}[language=python]
     # Wait for install button to appear
@@ -202,20 +202,47 @@ Exectuing this script runs into the same issue, so the timeout will trigger as a
 
 Taking a closer look to the test while it runs shows, that the button id 'Install from Flathub' has changed to 'Install from Fedora Flatpaks', most likely due to an update. After this change, the tests run with success.
 \\
-\\
-'...' did not appear on the AT-SPI bus:
-\begin{itemize}
-    \item package\_compatibility\_helper.py - 'package-compatibility-helper'
-    \item firefox.py -  'firefox.py'
-    \item drkonqi.py, 'panel.py' - 'plasmashell'
-    \item plasma\_setup - 'plasma-setup'
-\end{itemize}
-,
 
-\begin{itemize}
-    \item a11y.py - tests screen reader, text-to-speech
-    \item clipboard.py - test of the clipboard (ctrl+c, ctrl+v)
-    \item create file - at the desktop
-    \item krunner - ctr+l application quickstart bar
-\end{itemize}
+\noindent krunner - ctr+l application quickstart bar at the desktop
+
+\subsection{Not working}
+Tests in the following table had the same error ``'...' did not appear on the AT-SPI bus'', while the dots can be filled in:
+\begin{center}
+ \begin{tabular}{ | l | l | }
+  \hline
+  \textbf{Script} & \textbf{'...'} \\
+  \hline\hline
+  package\_compatibility\_helper.py & 'package-compatibility-helper' \\
+  \hline
+  firefox.py & firefox \\
+  \hline
+  create\_file.py, drkonqi.py, panel.py, vaults.py & 'plasmashell' \\
+  \hline
+  plasma\_setup.py & plasma-setup \\
+  \hline
+
+ \end{tabular}
+\end{center}
+
+
+\noindent\textbf{a11y.py} - tests screen reader, text-to-speech:
+
+
+\noindent\textbf{clipboard.py} - test of the clipboard (ctrl+c, ctrl+v)
+\newline
+
+\noindent\textbf{package\_compatibility\_helper.py} - package-compatibility-helper did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{firefox} - firefox did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{create\_file.py} - plasmashell did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{dr.konqi.py} - plasmashell did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{panel.py} - plasmashell did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{vaults.py} - plasmashell did not appear on the AT-SPI bus
+\newline
+\noindent\textbf{plasma\_setup.py} -  - plasma-setup did not appear on the AT-SPI bus
+\newline
 

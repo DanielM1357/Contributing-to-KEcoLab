@@ -1,4 +1,7 @@
-\chapter{Writing Tests in Selenium}
+\chapter{Writing Tests in Selenium and porting Okular testing scripts}
+
+\textbf{Chapter introduction - Explanation of creating meta scripts (Modularisation) and Modularisation of Okular test-cases}
+
 \section{Meta-test Script}
 Writing the test scripts in selenium has a few advantages over the currently 
 existing scripts (written in shell script), from which the bigges advantage is 
@@ -13,3 +16,14 @@ size, or the position of the UI element on screen.
 
 % TODO: Continue with task: testing how to run multiple test scripts with
 % one common entry point (meta-script).
+
+\section{Okular Standard Usage Scenario}
+To be able to modularise the whole testing scenario, the sequence of the already existing script has to be analysed. First, what are the precise steps, and second where can steps be summarized into modules. Using already existing ressources, there is already a table of the whole script, that documents, which steps are done (%https://invent.kde.org/teams/eco/feep/-/blob/master/usage_scenarios/okular/sus-okular-wayland.md?ref_type=heads%
+link is commented out).
+
+\begin{center}
+ \begin{tabular}{ | c | c | c |}
+  ×
+ \end{tabular}
+\end{center}
+

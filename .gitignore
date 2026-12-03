@@ -5,6 +5,7 @@ build/
 !src/presentation/build
 examples/
 test/
+.kile/
 
 # BUild artifacts
 *.aux
@@ -20,8 +21,10 @@ test/
 
 chapter_1.tex
 
-# Editor specifik files
+# Editor specific files
 *kate-swp
 .vscode
+*.kilepr
+*.latexmkrc
 
 *.pdf

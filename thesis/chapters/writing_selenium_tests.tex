@@ -12,10 +12,53 @@ With selenium and Appium we are abel to select UI elements by their name, ID,
 or description, without the need to know the exact location on the screen. 
 That makes it easier to write new, or modify existing scripts or even to be 
 independent of test devices and their UI settings, like screen 
-size, or the position of the UI element on screen.
+size, or the position of the UI element on screen.\\
 
-% TODO: Continue with task: testing how to run multiple test scripts with
-% one common entry point (meta-script).
+Currently KDE have multiple selenium based scripts, which are testing different 
+functionalities of KDE apps as part of their QA. As we rewrite the existing KEcoLab scripts 
+to be selenium based -- Similar to the KDE QA scripts -- there is a possibility to run 
+not only multiple KEcoLab scripts, but also KDE's QA scripts -- due to being essentially the 
+same format.
+\\\\
+This is where a "Meta-script" -- a common entry point, which is able to start multiple 
+tests without having to start individual scripts -- comes in handy.
+With this approach it is possible to keep smaller modules that can test an application, 
+while we are able to run multiple of these test-modules at once, creating a complet test suite.
+\\\\
+A basic Meta-script would look something like this:
+% Add meta-script
+\begin{lstlisting}[language=python]
+    import sys
+    import unittest
+    from pathlib import Path
+
+
+    def run_test_modules():
+        """Run each discovered test module from dir: `tests`."""
+
+        root_dir = Path(__file__).resolve().parent
+        test_dir = root_dir / "tests"
+
+        if str(root_dir) not in sys.path:
+            sys.path.insert(0, str(root_dir))
+
+        if str(test_dir) not in sys.path:
+            sys.path.insert(0, str(test_dir))
+
+        # Imports test files from `tests`-dir and returns them as a `TestSuite object`
+        test_modules = unittest.TestLoader().discover(start_dir=str(test_dir), pattern="*.py", top_level_dir=str(root_dir))
+
+        results = unittest.TextTestRunner().run(test_modules)
+
+        return results.wasSuccessful()
+
+
+    if __name__ == '__main__':
+        sys.exit(run_test_modules())
+
+\end{lstlisting}
+It uses Python's Unittest library which allows us to find test modules with it's 
+"discover" function. 
 
 \section{Okular Standard Usage Scenario}
 To be able to modularise the whole testing scenario, the sequence of the already existing script has to be analysed. First, what are the precise steps, and second where can steps be summarized into modules. Using already existing ressources, there is already a table of the whole script, that documents, which steps are done (%https://invent.kde.org/teams/eco/feep/-/blob/master/usage_scenarios/okular/sus-okular-wayland.md?ref_type=heads%

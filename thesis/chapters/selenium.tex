@@ -90,7 +90,7 @@ install selenium.
 \end{lstlisting}
 Now that Selenium is built, it can be used to run the Selenium-specific test.
 
-\subsection{Running the repository's example testing-script}\label{test script}
+\subsection{Running the Selenium at-spi example test-script}\label{test script}
 If we are running our tests inside a VM -- which we do when working
 with the scripts locally --, we make sure to set it up properly.\\
 In this case we are using QEMU/KVM Virtual Machine Manager.\\
@@ -110,8 +110,8 @@ following command from the selenium folder.
 \end{lstlisting}
 If everything is working correctly, a window will open in which the
 KCalc app will open and the test will run. The output in the console will show 
-if the test ran successfully, if there have been any issues with the tests or if 
-there is any error.
+if the test ran successfully, or if there were any issues with the tests, or if 
+there was any error.
 
 
 \section{Evaluation of existing KDE ressources}
@@ -156,14 +156,20 @@ After doing that, the test script can be run (almost the same as in \ref{test sc
 
 
 \subsection{Running the tests}
-Now a few examples will be worked through, to test, which scripts are working. First the script \textbf{dolphin.py} will be tested, which is run from the project's root by:
+We will look at a few examples, to test which scripts are working. 
+First the script \textbf{dolphin.py} will be tested, which is ran from the project's root:
 \begin{lstlisting}[language=bash]
     selenium-webdriver-at-spi-run python3 dolphin/dolphin.py
 \end{lstlisting}
 
-After doing the previous steps the dolphin script should run without having any issue. It creates a file '~/Documents/kde-linux-openqa-testfile.txt', moves it to the trash and deletes the file permanently by emptying the trash.
-
-\noindent\textbf{discover\_upgrade.py} is going to be tested as next. This one is resulting in an error. The script runs discover and tries to do the updates by selecting the updates branch. It then does click the 'refresh' button and awaits the 'update all' button, which appears, when updates are to be done. In this case, there are now updates to do and that is the reason why the test fails and results in a timeout error:
+After the previous command, the dolphin script should run without having any issues. 
+It creates a file '~/Documents/kde-linux-openqa-testfile.txt', 
+moves it to the trash and deletes the file permanently by emptying the trash.
+\noindent The \textbf{discover\_upgrade.py} is going to be tested next. 
+This one is resulting in an error. The script runs discover and tries to do the updates 
+by selecting the updates branch. It then does click the 'refresh' button and 
+waits for the 'update all' button, which appears, when there are available updates. 
+In this case, there are no updates and that is why the test fails and results in a timeout error:
 
 \begin{lstlisting}[language=bash]
     ==========================================================
@@ -200,7 +206,9 @@ Exectuing this script runs into the same issue, so the timeout will trigger as a
     install_button.click()
 \end{lstlisting}
 
-Taking a closer look to the test while it runs shows, that the button id 'Install from Flathub' has changed to 'Install from Fedora Flatpaks', most likely due to an update. After this change, the tests run with success.
+Taking a closer look at the test while it runs, shows that the button id has changed from 
+'Install from Flathub' to 'Install from Fedora Flatpaks', most likely due to an update. 
+After updating the script with the correct button name, the tests run successfully.
 \\
 
 \noindent krunner - ctr+l application quickstart bar at the desktop

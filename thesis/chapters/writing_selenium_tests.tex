@@ -4,11 +4,11 @@
 
 \section{Meta-test Script}
 Writing the test scripts in selenium has a few advantages over the currently 
-existing scripts (written in shell script), from which the bigges advantage is 
+existing scripts (written in shell script), from which the biggest advantage is
 not depending on the position of certain UI elements like buttons, or moving 
 the cursor somewhere on the screen to select or click on something in the 
 target application.\\
-With selenium and Appium we are abel to select UI elements by their name, ID, 
+With selenium and Appium we are able to select UI elements by their name, ID,
 or description, without the need to know the exact location on the screen. 
 That makes it easier to write new, or modify existing scripts or even to be 
 independent of test devices and their UI settings, like screen 
@@ -19,7 +19,7 @@ functionalities of KDE apps as part of their QA. As we rewrite the existing KEco
 to be selenium based -- Similar to the KDE QA scripts -- there is a possibility to run 
 not only multiple KEcoLab scripts, but also KDE's QA scripts -- due to being essentially the 
 same format.
-\\\\
+\iffalse \\\\
 This is where a "Meta-script" -- a common entry point, which is able to start multiple 
 tests without having to start individual scripts -- comes in handy.
 With this approach it is possible to keep smaller modules that can test an application, 
@@ -69,4 +69,20 @@ link is commented out).
   ×
  \end{tabular}
 \end{center}
+\fi
 
+\section{Connecting to VM via SSH}
+As the script will directly access plasmashell(the desktop), the VM itself has to accessed via SSH. Otherwise, the testing script would have to be started on the machine itself, which would disturb the test environment, due to the reason that a minimun possible amount of other application is allowed on the SUT. Also for writing test, this approach provides a more realistic scenario, as the KEcoLab PC is managed via ssh and the scripts run via a CI pipeline.
+
+To be able to connect to the host VM via SSH the folowing steps have to be made inside the guest:
+\begin{itemize}
+ \item check if 'ssh' is installed on both systems by typing the command 'ssh'
+ \item then install 'openssh-server', if not already installed and run the following commands:
+\end{itemize}
+
+\begin{lstlisting}[language=bash]
+    sudo systemctl enable sshd
+    sudo systemctl start sshd
+\end{lstlisting}
+
+\noindent This starts the SSH server on the guest machine and makes it possible for the host to connect via SSH by typing 'ssh $<$user$>$@$<$guest-ip-address$>$'.
